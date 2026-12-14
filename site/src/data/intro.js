@@ -82,7 +82,9 @@ export const ARRIVAL = {
 // Menu: each entry scrolls to a settled moment in its section (in viewport heights)
 // and shows a photograph behind the list on hover.
 export const MENU = [
-  { label: 'Arrival', at: 0, image: null },
+  // Arrival's room and pillar are two layers: the pillar is placed the way the 3D scene
+  // places it (in viewport heights), so it sits exactly where the landing shows it
+  { label: 'Arrival', at: 0, image: '/photos/arrival-room.webp', mark: '/photos/arrival-pillar.webp' },,
   { label: 'Arrakis', at: 1.5, image: '/video/arrakis-poster.jpg' },
   { label: 'The Melange', at: 5.0, image: '/photos/capsule.webp' },
   { label: 'The Reserve', at: 7.2, image: '/photos/reserve.webp' },

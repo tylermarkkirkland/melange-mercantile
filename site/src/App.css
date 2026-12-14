@@ -29,6 +29,12 @@ body {
    back whenever a section grows (Verify's certificate landed 48px up under the top bar) */
 html { overflow-anchor: none; }
 
+/* Keep the scrollbar's space even while scrolling is locked (the intro, the menu).
+   With classic scrollbars (a mouse on macOS, Windows) the page would otherwise
+   widen as the menu opens and narrow as it closes, shifting everything sideways,
+   and the menu's Arrival preview would sit half a scrollbar right of the landing. */
+html { scrollbar-gutter: stable; }
+
 body {
   background: var(--ink);
   color: var(--silver);

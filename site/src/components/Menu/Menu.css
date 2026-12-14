@@ -41,6 +41,26 @@
   transform: scale(1);
 }
 
+/* Arrival: no slow zoom, so the preview already sits where the landing will */
+.menu__photo.is-still { transform: none; }
+
+/* Arrival's pillar, placed as the 3D scene places it: its size and height follow
+   the viewport's height (the camera's vertical field of view), centred across.
+   Measured from the scene at rest: 44.4vh tall with its glints, top at 19.1vh. */
+.menu__mark {
+  position: absolute;
+  top: 19.14vh;
+  left: calc(50% - 0.34vh);
+  height: 44.4vh;
+  width: auto;
+  transform: translateX(-50%);
+  opacity: 0;
+  filter: brightness(0.55) saturate(0.85);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.menu__mark.is-active { opacity: 1; }
+
 .menu__backdrop::after {
   content: '';
   position: absolute;
@@ -180,5 +200,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .menu__photo,
+  .menu__mark,
   .menu__label { transition: none; }
 }

@@ -95,8 +95,16 @@ export default function Menu({ open, onClose, onNavigate, returnFocusTo }) {
             {MENU.filter((m) => m.image).map((m) => (
               <img
                 key={m.label}
-                className={`menu__photo${active === m.label ? ' is-active' : ''}`}
+                className={`menu__photo${m.mark ? ' is-still' : ''}${active === m.label ? ' is-active' : ''}`}
                 src={m.image}
+                alt=""
+              />
+            ))}
+            {MENU.filter((m) => m.mark).map((m) => (
+              <img
+                key={`${m.label}-mark`}
+                className={`menu__mark${active === m.label ? ' is-active' : ''}`}
+                src={m.mark}
                 alt=""
               />
             ))}
